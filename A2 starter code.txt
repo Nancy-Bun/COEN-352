@@ -1,0 +1,135 @@
+public class AssignmentTwo {
+    public static int[][] squareMatrixMultiplyRecursive(int[][] A, int[][] B) {
+        int n = A.length; // Assume A is n x n and n is a power of 2
+
+        // Base case: when the size of the matrix is 1
+        if (n == 1) {
+            return new int[][]{{A[0][0] * B[0][0]}};
+        }
+
+        int mid = n / 2;
+
+        // Creating submatrices
+        int[][] A11 = new int[mid][mid];
+        int[][] A12 = new int[mid][mid];
+        int[][] A21 = new int[mid][mid];
+        int[][] A22 = new int[mid][mid];
+
+        /*
+         *********************  Implement Your Code Here *********************
+         * You've seen how matrix A is split into four submatrices. Now create submatrices for B.
+         * Hint: it should be very similar to the split of A.
+         *
+         *  int[][] B11 =
+         *  int[][] B12 =
+         *  int[][] B21 =
+         *  int[][] B22 =
+         */
+
+        // Fill submatrices
+        for (int i = 0; i < mid; i++) {
+            for (int j = 0; j < mid; j++) {
+                A11[i][j] = A[i][j];
+                A12[i][j] = A[i][j + mid];
+                A21[i][j] = A[i + mid][j];
+                A22[i][j] = A[i + mid][j + mid];
+
+                /*
+                 *********************  Implement Your Code Here *********************
+                 * You've seen how submatrices of A were filled. Now fill submatrices of B.
+                 * Hint: it should be very similar to what's done for the submatrices of A.
+                 *
+                 *  B11[i][j] =
+                 *  B12[i][j] =
+                 *  B21[i][j] =
+                 *  B22[i][j] =
+                 */
+            }
+        }
+
+        /*
+         *********************  Implement Your Code Here *********************
+         *
+         * Compute products of submatrices; You MUST implement this part that runs recursively.
+         *
+         * Implement the four submatrices of C; name them as C11, C12, C21, and C22.
+         * The four submatrices of C are computed by performing recursive multiplications on the
+         * corresponding submatrices of matrices A and B. You may call squareMatrixMultiplyRecursive
+         * to achieve the recursion. When you need to perform matrix addition, you may make use of
+         * the provided function matrixAdd(X, Y).
+         *
+         *  int[][] C11 =
+         *  int[][] C12 =
+         *  int[][] C21 =
+         *  int[][] C22 =
+         */
+
+
+        // Combine results into a single matrix
+        int[][] C = new int[n][n];
+        for (int i = 0; i < mid; i++) {
+            for (int j = 0; j < mid; j++) {
+                C[i][j] = C11[i][j];
+                C[i][j + mid] = C12[i][j];
+                C[i + mid][j] = C21[i][j];
+                C[i + mid][j + mid] = C22[i][j];
+            }
+        }
+
+        return C;
+    }
+
+    public static int[][] matrixAdd(int[][] X, int[][] Y) {
+        int rows = X.length;
+        int cols = X[0].length;
+        int[][] result = new int[rows][cols];
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                result[i][j] = X[i][j] + Y[i][j];
+            }
+        }
+
+        return result;
+    }
+
+    /*
+     * Do not include a main function in your final submission; if you write a main function 
+     * in the same class (this file) to test your code, remember to delete it or comment it 
+     * out in your final submission.
+     *
+     * below shows an example of how we call your implemented function to examine the result.
+     * 
+     * We will use multiple test cases, with each one having two matrices A and B. 
+     * E.g.,
+     *  int[][] A = {{1, 2}, {3, 4}};
+     *  int[][] B = {{5, 6}, {7, 8}};
+     *
+     * Then we check if the result is correct:  
+     *  int[][] C = squareMatrixMultiplyRecursive(A, B);
+     *
+     */
+
+    // Helper function to print out a matrix; you may not need it in your final submission.
+//    public static void printMatrix(int[][] matrix) {
+//        for (int[] row : matrix) {
+//            for (int value : row) {
+//                System.out.print(value + " ");
+//            }
+//            System.out.println();
+//        }
+//    }
+
+	//  int[][] A = {{1, 2}, {3, 4}};
+	//  int[][] B = {{5, 6}, {7, 8}};
+	//  int[][] C = squareMatrixMultiplyRecursive(A, B);
+
+	//    public static void printMatrix(int[][] matrix) {
+	//        for (int[] row : matrix) {
+	//            for (int value : row) {
+	//                System.out.print(value + " ");
+	//            }
+	//            System.out.println();
+	//        }
+	//    
+}

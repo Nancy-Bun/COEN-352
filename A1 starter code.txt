@@ -1,0 +1,106 @@
+class Node<T> {
+    T data;
+    Node<T> next;
+
+    public Node(T data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+class IntegerStack<T> {
+    private Node<T> head;
+    private int size;
+
+    public IntegerStack() {
+        this.head = null;
+        this.size = 0;
+    }
+
+    public void push(T data) {
+        /*
+         * Implement the push function. Your implementation should be less than five lines.
+         * Remember we are using the head of the linked list as the top of the stack.
+         * This function should have an O(1) time complexity.
+         *
+         */
+
+
+
+
+    }
+
+    public T pop() {
+        /*
+         * Implement the pop function. Your implementation should be less than five lines.
+         * Remember we are using the head of the linked list as the top of the stack.
+         * This function should have an O(1) time complexity.
+         *
+         */
+
+
+
+
+    }
+
+
+    public T peek() {
+        /*
+         * Implement the peek function. Your implementation should be less than five lines.
+         * Peek() checks the value of the top of the stack.
+         * This function should have an O(1) time complexity.
+         *
+         */
+
+
+
+    }
+
+    public boolean isEmpty() {
+        /*
+         * Implement the isEmpty() function. Your implementation should be less than five lines.
+         * if the stack does not have any value, return false; otherwise, return true.
+         * This function should have an O(1) time complexity.
+         */
+
+
+
+
+    }
+
+    public int size() {
+        return size;
+    }
+}
+
+public class AssignmentOne {
+
+    public static int longestValidParentheses(String s) {
+        IntegerStack <Integer> stack = new IntegerStack<>();
+        stack.push(-1);
+        int maxLen = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) == '(') {
+                /*
+                 * Implement the if statement.
+                 * You should use some of the operations of the stack.
+                 */
+            } else {
+                /*
+                 * Implement the else statement.
+                 * You should use some of the operations of the stack.
+                 */
+            }
+        }
+        return maxLen;
+    }
+
+
+    /*
+     * You may use a main function to test your code during development. However, as stated in the handout,
+     * you must remove your main function before submission. We will use a standard main function to test your code.
+     * Including your own main function in the submission will cause your code to fail the testing process.
+     */
+
+}
